@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>RGN Cyber | RGN Laboratory</title>
+    <meta name="theme-color" content="#080808" />
+    <link rel="icon" href="logo.png" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;900&family=Chakra+Petch:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        background: #080808;
+        color: #f4f4f4;
+        font:
+          17px/1.6 "Chakra Petch",
+          sans-serif;
+        overflow-x: hidden;
+      }
+      h1,
+      h2,
+      h3,
+      .brand {
+        font-family: Orbitron, sans-serif;
+        line-height: 1.15;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      p {
+        color: #a8a8a8;
+      }
+      :focus-visible {
+        outline: 2px solid #fff;
+        outline-offset: 3px;
+      }
+      canvas {
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+      }
+      nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 14px 5vw;
+        position: sticky;
+        top: 0;
+        background: #080808dd;
+        border-bottom: 1px solid #ffffff26;
+        z-index: 2;
+      }
+      .brand {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+      }
+      .brand img {
+        width: 44px;
+        height: 44px;
+        object-fit: contain;
+      }
+      header {
+        min-height: 90vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 50px 5vw;
+      }
+      .radar {
+        position: relative;
+        width: min(440px, 84vw);
+        aspect-ratio: 1;
+        border-radius: 50%;
+        border: 1px solid #ffffff40;
+        display: grid;
+        place-items: center;
+        background: repeating-radial-gradient(
+          circle,
+          #0000 0 48px,
+          #ffffff14 49px 50px
+        );
+        perspective: 800px;
+      }
+      .radar::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: 50%;
+        background: conic-gradient(#0000 75%, #ffffff40);
+        animation: spin 5s linear infinite;
+      }
+      .radar img {
+        width: 66%;
+        height: 66%;
+        object-fit: contain;
+        position: relative;
+        filter: drop-shadow(0 0 24px #fff6);
+        transition: transform 0.15s;
+      }
+      h1 {
+        font-size: clamp(2.3rem, 7vw, 4.8rem);
+        text-shadow: 0 0 28px #fff6;
+        margin: 28px 0 12px;
+      }
+      .btn {
+        font:
+          500 0.85rem Orbitron,
+          sans-serif;
+        border: 1px solid #888;
+        padding: 12px 22px;
+        margin-top: 22px;
+        display: inline-block;
+        transition: 0.25s;
+        clip-path: polygon(
+          10px 0,
+          100% 0,
+          100% calc(100% - 10px),
+          calc(100% - 10px) 100%,
+          0 100%,
+          0 10px
+        );
+      }
+      .btn:hover {
+        background: #fff;
+        color: #000;
+      }
+      section {
+        max-width: 1150px;
+        margin: auto;
+        padding: 80px 5vw;
+      }
+      h2 {
+        font-size: clamp(1.5rem, 4vw, 2.4rem);
+        margin-bottom: 26px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+        gap: 18px;
+      }
+      .card {
+        border: 1px solid #ffffff2e;
+        background: #0c0c0cee;
+        padding: 28px;
+        position: relative;
+        overflow: hidden;
+        transition: 0.3s;
+      }
+      .card:first-child {
+        grid-column: 1/-1;
+      }
+      .card::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: -3px;
+        height: 2px;
+        background: #fff;
+        box-shadow: 0 0 14px #fff;
+        opacity: 0;
+      }
+      .card:hover {
+        border-color: #fff;
+        transform: translateY(-6px);
+      }
+      .card:hover::after {
+        opacity: 1;
+        animation: scan 1.6s linear infinite;
+      }
+      h3 {
+        font-size: 1rem;
+        margin-bottom: 10px;
+      }
+      label {
+        display: block;
+        margin: 22px 0 8px;
+      }
+      input {
+        width: 100%;
+        background: #000;
+        border: 1px solid #777;
+        color: #fff;
+        padding: 14px;
+        font: inherit;
+      }
+      output {
+        display: block;
+        margin-top: 16px;
+        padding: 18px;
+        border: 1px dashed #777;
+        background: #000;
+        font:
+          15px/1.7 ui-monospace,
+          monospace;
+        word-break: break-all;
+      }
+      footer {
+        border-top: 1px solid #ffffff26;
+        padding: 36px 5vw;
+        color: #999;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 20px;
+      }
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      @keyframes scan {
+        to {
+          top: 100%;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation: none !important;
+          transition: none !important;
+          scroll-behavior: auto !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="bg" aria-hidden="true"></canvas>
+    <nav>
+      <a class="brand" href="#top"><img src="logo.png" alt="" />RGN Cyber</a
+      ><a href="https://rgnlabs.in">RGN Laboratory</a>
+    </nav>
+    <header id="top">
+      <div class="radar">
+        <img id="logo" src="logo.png" alt="RGN Cyber emblem" />
+      </div>
+      <h1 id="title">RGN Cyber</h1>
+      <p>
+        Cybersecurity research, defensive technologies and security engineering.
+      </p>
+      <a class="btn" href="#hash">Try the hash lab</a>
+    </header>
+    <section>
+      <h2>Areas of work</h2>
+      <div class="grid">
+        <article class="card">
+          <h3>Network and application security</h3>
+          <p>Protecting networks, software and the data moving between them.</p>
+        </article>
+        <article class="card">
+          <h3>Ethical hacking and penetration testing</h3>
+          <p>Authorised testing that finds weaknesses so they can be fixed.</p>
+        </article>
+        <article class="card">
+          <h3>Cryptography</h3>
+          <p>
+            Encryption, hashing and signatures that keep information
+            trustworthy.
+          </p>
+        </article>
+        <article class="card">
+          <h3>Digital forensics</h3>
+          <p>
+            Preserving and examining digital evidence to learn what happened.
+          </p>
+        </article>
+        <article class="card">
+          <h3>Malware analysis and threat intelligence</h3>
+          <p>Studying threats to improve detection and defence.</p>
+        </article>
+        <article class="card">
+          <h3>Security auditing</h3>
+          <p>Reviewing systems and configurations against good practice.</p>
+        </article>
+        <article class="card">
+          <h3>Privacy and data protection</h3>
+          <p>
+            Collecting less, securing what is kept and respecting people’s
+            choices.
+          </p>
+        </article>
+      </div>
+    </section>
+    <section id="hash">
+      <h2>Hash lab</h2>
+      <p>
+        Type anything and see its SHA-256 fingerprint. It is calculated in your
+        browser and is not sent anywhere. Change one letter and watch the result
+        change completely.
+      </p>
+      <label for="in">Text to hash</label
+      ><input id="in" value="RGN Laboratory" autocomplete="off" /><output
+        id="out"
+        for="in"
+      ></output>
+    </section>
+    <footer>
+      <span>© 2026 RGN Laboratory. All rights reserved.</span
+      ><a href="https://github.com/RGN-Laboratory">GitHub</a>
+    </footer>
+    <script>
+      const $ = (s) => document.querySelector(s),
+        input = $("#in");
+      async function hash() {
+        const v = input.value;
+        if (!window.crypto || !crypto.subtle) {
+          $("#out").textContent =
+            "Open this page over HTTPS to use the hash lab.";
+          return;
+        }
+        const d = await crypto.subtle.digest(
+          "SHA-256",
+          new TextEncoder().encode(v),
+        );
+        if (v === input.value)
+          $("#out").textContent = [...new Uint8Array(d)]
+            .map((b) => b.toString(16).padStart(2, "0"))
+            .join("");
+      }
+      input.oninput = hash;
+      hash();
+      const still = matchMedia("(prefers-reduced-motion:reduce)").matches,
+        cv = $("#bg"),
+        c = cv.getContext("2d");
+      let W,
+        H,
+        mx = 0;
+      const R = Array.from({ length: 70 }, () => ({
+        x: Math.random(),
+        y: Math.random(),
+        z: 0.3 + Math.random() * 0.7,
+      }));
+      function draw(t) {
+        c.clearRect(0, 0, W, H);
+        for (const r of R) {
+          c.font = `${8 + r.z * 9}px monospace`;
+          const x = r.x * W + mx * r.z * 40,
+            y =
+              ((((r.y * H + t * r.z * 0.04 - scrollY * r.z * 0.3) % (H + 200)) +
+                H +
+                200) %
+                (H + 200)) -
+              100;
+          for (let i = 0; i < 7; i++) {
+            c.fillStyle = `rgba(255,255,255,${r.z * (i + 1) * 0.035})`;
+            c.fillText(
+              "0123456789ABCDEF"[(i * 7 + Math.floor(t / 250 + r.x * 99)) % 16],
+              x,
+              y + i * 18,
+            );
+          }
+        }
+        if (!still) requestAnimationFrame(draw);
+      }
+      function size() {
+        W = cv.width = innerWidth;
+        H = cv.height = innerHeight;
+        if (still) draw(0);
+      }
+      addEventListener("resize", size);
+      size();
+      if (!still) {
+        requestAnimationFrame(draw);
+        addEventListener("pointermove", (e) => {
+          mx = e.clientX / W - 0.5;
+          const my = e.clientY / H - 0.5;
+          $("#logo").style.transform =
+            `rotateY(${mx * 28}deg) rotateX(${-my * 28}deg)`;
+        });
+        const h = $("#title"),
+          name = h.textContent;
+        let n = 0;
+        const id = setInterval(() => {
+          n += 0.34;
+          h.textContent = [...name]
+            .map((ch, i) =>
+              i < n || ch == " " ? ch : "#$%&01<>"[(Math.random() * 8) | 0],
+            )
+            .join("");
+          if (n >= name.length) clearInterval(id);
+        }, 45);
+      }
+    </script>
+  </body>
+</html>
